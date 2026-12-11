@@ -1,0 +1,35 @@
+# --- never commit: your saves, backups and logs ---
+pc/backups/
+backups/
+*.log
+*.log.old
+*.dat
+*.silksync-tmp
+
+# --- build output (made by build.ps1) ---
+release/
+*.exe
+switch/build/
+switch/*.elf
+switch/*.nacp
+switch/*.nro
+switch/*.nso
+switch/*.pfs0
+switch/*.lst
+
+# --- generated art (made by art/make_art.exe from art/make_art.cs) ---
+switch/icon.jpg
+switch/romfs/
+pc/SilkSync.ico
+pc/logo.png
+pc/bg.png
+pc/ico_*.png
+pc/areas.txt
+art/preview_*.png
+
+# --- editors / OS ---
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini

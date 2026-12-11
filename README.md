@@ -1,0 +1,137 @@
+<p align="center"><img src="docs/logo.png" width="180" alt="SilkSync logo"></p>
+
+# SilkSync
+
+**Sync your Hollow Knight: Silksong save between a modded Nintendo Switch and the Steam version on your PC — over Wi-Fi, both ways, achievements included.**
+
+Play on the Switch, press a button, keep playing on the PC (and back again). No SD-card shuffling, no manual save conversion.
+
+> **Unofficial fan project.** Not affiliated with or endorsed by Team Cherry, Nintendo or Valve.
+> Hollow Knight: Silksong is a trademark of Team Cherry. You need your own copy of the game on both platforms.
+
+## Features
+
+- **Two-way sync over your local network** — the Switch finds the PC by itself.
+- **Automatic conversion** between the Switch save format and the Steam (PC) format, checked byte-for-byte before anything is written.
+- **Achievements both ways** — achievements earned on the Switch are unlocked on Steam, and Steam's are added to the Switch save.
+- **Backups before every change**, on both sides. Pick any backup and put it back on the Switch or the PC.
+- Shows each save's **completion, exact play time, area** (e.g. *The Slab*), **masks, rosaries and shell shards**, and whether a backup is **the same save** as what you have now
+  (compared by its contents) or how much **older or newer** it is.
+- Warns you when you're about to overwrite a save with **more play time**.
+
+![PC backups window](docs/pc-backups.png)
+
+## Requirements
+
+| Switch | PC |
+|---|---|
+| Custom firmware (e.g. Atmosphère) with the Homebrew Menu | Windows 10 or 11 |
+| Hollow Knight: Silksong, played at least once | Hollow Knight: Silksong on **Steam**, played at least once |
+| Connected to the same network as the PC | Steam running (for achievements) |
+
+Both devices must be on the **same local network**. A VPN on the PC can get in the way.
+
+## Install
+
+1. Download the latest `SilkSync-x.y.z.zip` from [Releases](../../releases).
+2. **Switch:** copy the `switch` folder from `Switch SD card` to the root of your SD card
+   (you'll get `sd:/switch/SilkSync/SilkSync.nro`).
+3. **PC:** extract the `PC` folder anywhere you like (e.g. `Documents\SilkSync`) and run `SilkSync.exe`.
+   - When Windows asks, **allow SilkSync on your network** — it listens on port **47810** (TCP and UDP) for the Switch.
+   - It lives in the system tray. Closing the window hides it; use the tray icon to open it or exit.
+   - Optional: tick **Start with Windows**.
+
+## Use
+
+**Close the game on both sides before syncing** (on the Switch: Home, then X).
+
+On the Switch, open **SilkSync** from the Homebrew Menu. It finds the PC and shows both saves side by side.
+
+| Button | Does |
+|---|---|
+| **A** | Send the Switch save to the PC |
+| **Y** | Get the PC save onto the Switch |
+| **X** | Refresh / search for the PC again |
+| **−** | Type the PC's address yourself (shown in the PC window) |
+| **L** | Backups |
+| **R** | Switch user (if several profiles have a Silksong save) |
+| **+** | Exit |
+
+Every sync asks you to confirm first and shows what will replace what.
+
+After sending a save to the PC, if Steam asks about a **cloud conflict** when you start the game, choose the **local** save.
+
+### Backups
+
+A backup is made automatically before every sync, on whichever side is being replaced:
+
+- **Switch:** `sd:/switch/SilkSync/backups/`
+- **PC:** the `backups` folder next to `SilkSync.exe` (or `%LOCALAPPDATA%\SilkSync\backups` if that folder isn't writable)
+
+The newest 30 are kept on each side. To restore one:
+
+- **On the Switch:** press **L**, pick a backup, then **A** (put it on the Switch) or **Y** (put it on the PC).
+- **On the PC:** click **Backups**, pick one, then **Put on this PC**.
+
+Restoring replaces the save slot and its restore points; achievements are never removed. The save being replaced is backed up first, so a restore can always be undone.
+**Delete all backups** asks first; on the PC they go to the Recycle Bin, on the Switch they're deleted for good.
+
+## Achievements — please read
+
+Steam achievements are unlocked through **Steam Achievement Manager**'s library (`SAM.API.dll`), the same way the SAM tool does it.
+It only ever unlocks achievements that your Switch save has already earned, and it never removes any.
+Changing achievements on your Steam account this way is **at your own risk**.
+
+## Troubleshooting
+
+- **"PC not found"** — make sure SilkSync is running on the PC, both are on the same network, and Windows Firewall allows SilkSync
+  (Windows Security → Firewall → Allow an app). Turn off a VPN on the PC, or press **−** on the Switch and type the address shown in the PC window.
+- **"Close Silksong first"** — the save is only complete once the game is closed.
+- **Achievements skipped** — Steam must be running and signed in to the account that owns the game.
+- Something went wrong? Your previous save is in the backups (see above). The PC log is `silksync.log` next to `SilkSync.exe`.
+
+## How it works
+
+- The Switch app (C, libnx) reads the Silksong save, keeps backups on the SD card, and talks to the PC over TCP/UDP port 47810.
+  It finds the PC with a broadcast, falling back to the last address used and then a scan of the local network.
+- The PC app (C#, .NET Framework 4) converts between formats: Switch saves are plain JSON, Steam saves are the same JSON
+  encrypted with the game's fixed save key (the same one every Silksong save editor uses). Every converted file is converted
+  back and compared with the original before anything is written.
+- Nothing leaves your local network. There are no accounts, servers, telemetry or API keys.
+
+## Building from source
+
+Requirements: Windows, and for the Switch app [devkitPro](https://devkitpro.org/wiki/Getting_Started) with `switch-dev`.
+
+```powershell
+.\build.ps1              # art, PC app, Switch app, and release\SilkSync-x.y.z.zip
+.\build.ps1 -SkipSwitch  # PC app only
+```
+
+The repository folder must not contain spaces (devkitPro's `make` can't handle them).
+All images and the Switch font sheets are generated from code by `art/make_art.cs`.
+
+| Folder | What |
+|---|---|
+| `switch/` | Switch homebrew app (`source/main.c`, `source/gfx.c`) |
+| `pc/` | PC companion app (`SilkSync.cs`) |
+| `art/` | Logo/background/font-sheet generator and the area table |
+| `assets/fonts/` | Fonts (SIL Open Font License) |
+
+## Credits
+
+- [Steam Achievement Manager](https://github.com/gibbed/SteamAchievementManager) by gibbed (zlib license) — `SAM.API.dll`
+- [libnx](https://github.com/switchbrew/libnx) and [devkitPro](https://devkitpro.org)
+- Fonts: [Cinzel](https://github.com/NDISCOVER/Cinzel), [EB Garamond](https://github.com/octaviopardo/EBGaramond12), [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) (SIL OFL 1.1)
+- [silkedit](https://github.com/akhoury6/silkedit) — used as a reference for which game scenes belong to which area
+
+See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## AI disclosure
+
+SilkSync was built with AI assistance: it was developed together with **Claude** (Anthropic's AI assistant), and tested on a real
+modded Switch and the Steam version of the game. Please report anything that doesn't work in [Issues](../../issues).
+
+## License
+
+[MIT](LICENSE) © notrealryan

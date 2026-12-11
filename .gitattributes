@@ -1,0 +1,5 @@
+# Keep source in LF everywhere (devkitPro make and other platforms expect it)
+* text=auto eol=lf
+*.ttf binary
+*.dll binary
+*.png binary

@@ -1,0 +1,139 @@
+# SilkSync: where a save is. "Scene<TAB>Region" matches a respawn scene exactly; "Prefix*<TAB>Region" matches its start
+# (longest prefix wins). Anything else falls back to the save's currentArea code.
+Abyss_09	The Abyss
+Abyss_12	The Abyss
+Ant_17	Hunter's March
+Ant_Queen	Far Fields
+Aqueduct_05	Putrified Ducts
+Arborium_04	Memorium
+Bellshrine	The Marrow
+Bellshrine_02	Greymoor
+Bellshrine_03	Shellwood
+Bellshrine_05	Deep Docks
+Bellshrine_Coral	Sands of Karak
+Bellshrine_Enclave	Songclave
+Belltown	Bellhart
+Belltown_Room_Spare	Bellhart
+Belltown_Shrine	Bellhart
+Bellway_03	Far Fields
+Bellway_08	Blasted Steps
+Bellway_Aqueduct	Putrified Ducts
+Bellway_City	Grand Bellway
+Bellway_Peak	Mount Fay
+Bellway_Shadow	Bilewater
+Bone_01c	The Marrow
+Bone_04	Moss Grotto
+Bone_05	The Marrow
+Bone_10	The Marrow
+Bone_12	The Marrow
+Bone_East_05	Deep Docks
+Bone_East_10_Room	Far Fields
+Bone_East_15	Far Fields
+Bone_East_27	Far Fields
+Bone_East_Umbrella	Far Fields
+Bone_East_Weavehome	Far Fields
+Bonetown	Bone Bottom
+Chapel_Wanderer	Moss Grotto
+Clover_20	Verdania
+Cog_09	Cogwork Core
+Cog_Bench	Cogwork Core
+Cog_Dancers	Cogwork Core
+Coral_02	Blasted Steps
+Coral_Judge_Arena	Grand Gate
+Coral_Tower_01	Sands of Karak
+Cradle_Destroyed_Challenge_Bench	The Cradle
+Crawl_05	Wormways
+Crawl_08	Wormways
+Dock_01	Deep Docks
+Dock_06_Church	Deep Docks
+Dock_10	Deep Docks
+Dust_10	Sinner's Road
+Dust_11	Sinner's Road
+Greymoor_02	Greymoor
+Greymoor_08	Greymoor
+Greymoor_20c	Greymoor
+Halfway_01	Greymoor
+Hang_01	Choral Chambers
+Hang_06b	High Halls
+Library_08	Whispering Vaults
+Library_10	Whispering Vaults
+Memory_Needolin	A memory
+Memory_Silk_Heart_BellBeast	A memory
+Mosstown_02	Moss Grotto
+Mosstown_02c	Moss Grotto
+Mosstown_03	Shellwood
+Organ_01	Bilewater
+Peak_02	Mount Fay
+Peak_07	Mount Fay
+Peak_12	Mount Fay
+Room_Diving_Bell	Deep Docks
+Room_Diving_Bell_Abyss_Fixed	The Abyss
+Room_Forge	Deep Docks
+Room_Huntress	Putrified Ducts
+Room_Pinstress	Blasted Steps
+Shadow_08	Bilewater
+Shadow_18	Bilewater
+Shellwood_01b	Shellwood
+Shellwood_08c	Shellwood
+Shellwood_10	Shellwood
+Shellwood_11b	Shellwood
+Shellwood_25	Shellwood
+Slab_06	The Slab
+Slab_10b	The Slab
+Slab_16	The Slab
+Slab_20	The Slab
+Song_10	Choral Chambers
+Song_18	Choral Chambers
+Song_Enclave	Songclave
+Song_Tower_01	The Cradle
+Song_Tower_Destroyed	The Cradle
+Sprintmaster_Cave	Far Fields
+Tube_Hub	The Cradle
+Tut_01	Moss Grotto
+Tut_03	Moss Grotto
+Tut_04	Moss Grotto
+Tut_05	Moss Grotto
+Under_01b	Underworks
+Under_07b	Choral Chambers
+Under_08	Underworks
+Under_17	Underworks
+Under_18	Underworks
+Ward_01	Whiteward
+Weave_07	Weavenest
+Weave_10	Weavenest
+Wisp_03	Greymoor
+Wisp_04	Wisp Thicket
+Song_Enclave*	Songclave
+Coral_Tower*	Sands of Karak
+Bone_East_*	Far Fields
+Shellwood_*	Shellwood
+Song_Tower*	The Cradle
+Mosstown_*	Moss Grotto
+Greymoor_*	Greymoor
+Aqueduct_*	Putrified Ducts
+Arborium_*	Memorium
+Halfway_*	Greymoor
+Belltown*	Bellhart
+Library_*	Whispering Vaults
+Shadow_*	Bilewater
+Clover_*	Verdania
+Memory_*	A memory
+Cradle_*	The Cradle
+Crawl_*	Wormways
+Organ_*	Bilewater
+Coral_*	Sands of Karak
+Under_*	Underworks
+Weave_*	Weavenest
+Abyss_*	The Abyss
+Bone_*	The Marrow
+Dock_*	Deep Docks
+Wisp_*	Wisp Thicket
+Dust_*	Sinner's Road
+Song_*	Choral Chambers
+Hang_*	High Halls
+Ward_*	Whiteward
+Peak_*	Mount Fay
+Slab_*	The Slab
+Tut_*	Moss Grotto
+Ant_*	Hunter's March
+Cog_*	Cogwork Core
