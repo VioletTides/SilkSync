@@ -19,7 +19,12 @@ Play on the Switch, press a button, keep playing on the PC (and back again). No 
   (compared by its contents) or how much **older or newer** it is.
 - Warns you when you're about to overwrite a save with **more play time**.
 
-![PC backups window](docs/pc-backups.png)
+## Screenshots
+
+| Switch | PC |
+|---|---|
+| ![SilkSync on the Switch: both saves side by side](docs/switch-home.jpg) | ![SilkSync on the PC: status and PC save](docs/pc-window.png) |
+| ![Backups screen on the Switch](docs/switch-backups.jpg) | ![Backups window on the PC](docs/pc-backups.png) |
 
 ## Requirements
 
