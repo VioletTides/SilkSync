@@ -128,7 +128,7 @@ Changing achievements on your Steam account this way is **at your own risk**.
 
 - The Switch app (C, libnx) reads the Silksong save, keeps backups on the SD card, and talks to the PC over TCP/UDP port 47810.
   It finds the PC with a broadcast, falling back to the last address used and then a scan of the local network.
-- The PC app (C#, .NET Framework 4 on Windows, .NET 8 with Avalonia on Linux) converts between formats: Switch saves are plain JSON, Steam saves are the same JSON
+- The PC app (C#, .NET Framework 4 on Windows, .NET 10 with Avalonia on Linux) converts between formats: Switch saves are plain JSON, Steam saves are the same JSON
   encrypted with the game's fixed save key (the same one every Silksong save editor uses). Every converted file is converted
   back and compared with the original before anything is written.
 - Nothing leaves your local network. There are no accounts, servers, telemetry or API keys.
@@ -145,7 +145,7 @@ Requirements: Windows, and for the Switch app [devkitPro](https://devkitpro.org/
 The repository folder must not contain spaces (devkitPro's `make` can't handle them).
 All images and the Switch font sheets are generated from code by `art/make_art.cs`.
 
-The Linux PC app builds on Linux with the [.NET 8 SDK](https://dotnet.microsoft.com/download) and `libgdiplus` (for the art step):
+The Linux PC app builds on Linux with the [.NET 10 SDK](https://dotnet.microsoft.com/download) and `libgdiplus` (for the art step):
 
 ```sh
 ./build.sh   # art, then release/SilkSync-x.y.z-linux-x64.tar.gz

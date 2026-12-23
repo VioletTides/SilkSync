@@ -3,7 +3,7 @@
 #
 #   ./build.sh
 #
-# Needs the .NET 8 SDK (dotnet on PATH, ~/.dotnet/dotnet, or DOTNET=/path/to/dotnet) and libgdiplus for the art step.
+# Needs the .NET 10 SDK (dotnet on PATH, ~/.dotnet/dotnet, or DOTNET=/path/to/dotnet) and libgdiplus for the art step.
 # The Switch app and the Windows build use build.ps1.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -14,7 +14,7 @@ dotnet="${DOTNET:-}"
 if [ -z "$dotnet" ]; then
     if command -v dotnet >/dev/null 2>&1; then dotnet=dotnet
     elif [ -x "$HOME/.dotnet/dotnet" ]; then dotnet="$HOME/.dotnet/dotnet"
-    else echo "The .NET 8 SDK was not found. Install it, or set DOTNET=/path/to/dotnet." >&2; exit 1; fi
+    else echo "The .NET 10 SDK was not found. Install it, or set DOTNET=/path/to/dotnet." >&2; exit 1; fi
 fi
 step() { printf '\033[36m== %s\033[0m\n' "$1"; }
 
@@ -26,7 +26,7 @@ fc="$(mktemp -d)"; trap 'rm -rf "$fc"' EXIT
 fontdir="$(printf '%s' "$root/assets/fonts" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')"
 printf '<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig><dir>%s</dir><cachedir>%s</cachedir></fontconfig>\n' \
     "$fontdir" "$fc/cache" > "$fc/fonts.conf"
-if ! FONTCONFIG_FILE="$fc/fonts.conf" "$dotnet" "$root/art/bin/Release/net8.0/make_art.dll" "$root"; then
+if ! FONTCONFIG_FILE="$fc/fonts.conf" "$dotnet" "$root/art/bin/Release/net10.0/make_art.dll" "$root"; then
     echo "make_art failed. It draws with System.Drawing, which needs libgdiplus. Install the libgdiplus package and run ./build.sh again." >&2
     exit 1
 fi
